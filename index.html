@@ -1,1 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polytechnic Academic Results System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            color: #1e293b;
+        }
+        header {
+            background: #123c69;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+        main {
+            max-width: 600px;
+            margin: 35px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #123c69;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
 
+<header>
+    <h1>Academic Results System</h1>
+    <p>Federal Polytechnic Ede</p>
+    <p>School of Computing</p>
+</header>
+
+<main>
+    <h2>Student Result Computation</h2>
+
+    <input id="name" placeholder="Student Name">
+    <input id="matric" placeholder="Matriculation Number">
+    <input id="course" placeholder="Course Code">
+
+    <label>CA Score (40 marks)</label>
+    <input type="number" id="ca" min="0" max="40">
+
+    <label>Examination Score (60 marks)</label>
+    <input type="number" id="exam" min="0" max="60">
+
+    <button onclick="calculateResult()">Calculate Result</button>
+
+    <div id="result"></div>
+</main>
+
+<script>
+function calculateResult() {
+    let name = document.getElementById("name").value;
+    let matric = document.getElementById("matric").value;
+    let course = document.getElementById("course").value;
+    let ca = Number(document.getElementById("ca").value);
+    let exam = Number(document.getElementById("exam").value);
+
+    if (!name || !matric || !course ||
+        document.getElementById("ca").value === "" ||
+        document.getElementById("exam").value === "" ||
+        ca < 0 || ca > 40 || exam < 0 || exam > 60) {
+        alert("Enter valid student details and scores.");
+        return;
+    }
+
+    let total = ca + exam;
+    let grade, point;
+
+    if (total >= 75) { grade = "A"; point = 4.00; }
+    else if (total >= 70) { grade = "AB"; point = 3.50; }
+    else if (total >= 65) { grade = "B"; point = 3.25; }
+    else if (total >= 60) { grade = "BC"; point = 3.00; }
+    else if (total >= 55) { grade = "C"; point = 2.75; }
+    else if (total >= 50) { grade = "CD"; point = 2.50; }
+    else if (total >= 45) { grade = "D"; point = 2.25; }
+    else if (total >= 40) { grade = "E"; point = 2.00; }
+    else { grade = "F"; point = 0.00; }
+
+    document.getElementById("result").innerHTML =
+        "<h3>Computed Result</h3>" +
+        "Student: " + name + "<br>" +
+        "Matric Number: " + matric + "<br>" +
+        "Course: " + course + "<br>" +
+        "Total Score: " + total + "/100<br>" +
+        "Grade: " + grade + "<br>" +
+        "Grade Point: " + point.toFixed(2);
+}
+</script>
+
+</body>
+  </html>

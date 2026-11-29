@@ -1,256 +1,1588 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polytechnic Academic Result System</title>
+<title>Federal Polytechnic Ede - Academic Results System</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
-header{background:#123b70;color:white;padding:20px;text-align:center}
-main{max-width:950px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;margin:15px 0;border-radius:12px;box-shadow:0 2px 12px #0001}
-input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:6px}
-button{background:#1556a0;color:white;border:0;cursor:pointer;font-weight:bold}
-button:hover{background:#0d376c}
-.secondary{background:#64748b}
-.hidden{display:none}
-nav{display:flex;flex-wrap:wrap;gap:7px}
-nav button{width:auto;flex:1}
-table{width:100%;border-collapse:collapse;margin-top:12px}
-th,td{border:1px solid #cbd5e1;padding:9px;text-align:left}
-th{background:#eaf1fa}
-.message{color:#b91c1c}
-@media(max-width:600px){table{font-size:12px}}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef3fc;
+    color: #17345c;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.topbar {
+    background: #052966;
+    color: white;
+    padding: 17px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.brand span {
+    margin-right: 12px;
+    font-size: 28px;
+}
+
+.login-screen {
+    position: fixed;
+    inset: 0;
+    background: #eaf1ff;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 1100px;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-shadow: 0 10px 35px #001b4430;
+}
+
+.login-top {
+    grid-column: 1 / 3;
+    background: #052966;
+    color: white;
+    padding: 20px 30px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.login-left {
+    min-height: 560px;
+    background:
+    linear-gradient(#0754a9a8,#052966dc),
+    url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85")
+    center/cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.emblem {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 8px solid #16813a;
+    background: #f8df55;
+    color: #082d60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.login-left h2 {
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.login-left p {
+    font-size: 17px;
+    font-weight: bold;
+    border-top: 2px solid white;
+    padding-top: 15px;
+}
+
+.login-right {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.user-icon {
+    font-size: 55px;
+    text-align: center;
+    color: #0755bd;
+    margin-bottom: 12px;
+}
+
+.login-right h2 {
+    text-align: center;
+    color: #082e70;
+    font-size: 27px;
+}
+
+.login-right > p {
+    text-align: center;
+    margin: 12px 0 25px;
+}
+
+.role-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: #eaf1ff;
+    padding: 6px;
+    border-radius: 7px;
+}
+
+.role-option {
+    background: transparent;
+    color: #073777;
+}
+
+.role-option.active {
+    background: #0758c9;
+    color: white;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #aebed3;
+    border-radius: 6px;
+    background: white;
+}
+
+.primary {
+    background: #0758c9;
+    color: white;
+}
+
+.secondary {
+    background: #65758b;
+    color: white;
+}
+
+.danger {
+    background: #d93636;
+    color: white;
+}
+
+.login-button {
+    width: 100%;
+    font-size: 17px;
+    padding: 15px;
+    margin-top: 5px;
+}
+
+.login-error {
+    color: #c62828;
+    margin-top: 12px;
+    font-size: 13px;
+    text-align: center;
+    min-height: 18px;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #073777;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    width: 225px;
+    background: #06285f;
+    padding: 15px 10px;
+    flex-shrink: 0;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: white;
+    text-align: left;
+    margin-bottom: 5px;
+    padding: 14px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #0758c9;
+}
+
+main {
+    flex: 1;
+    padding: 25px;
+    min-width: 0;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-heading {
+    color: #073777;
+    margin-bottom: 20px;
+}
+
+.welcome {
+    background: #dceaff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.stat h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.blue { background: #0862d5; }
+.green { background: #15965b; }
+.orange { background: #e9940a; }
+.purple { background: #7139d8; }
+
+.panel {
+    background: white;
+    border: 1px solid #dce5f1;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.panel-title {
+    background: #073777;
+    color: white;
+    padding: 14px;
+    font-weight: bold;
+}
+
+.panel-body {
+    padding: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    font-size: 13px;
+}
+
+th {
+    background: #e5efff;
+    color: #073777;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #dce5f1;
+    text-align: left;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.notice {
+    background: #e8f2ff;
+    padding: 13px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.result-box {
+    background: #f5f8ff;
+    border: 1px solid #d5e3f5;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.footer {
+    background: #052966;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+}
+
+@media(max-width:850px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .sidebar {
+        width: 180px;
+    }
+}
+
+@media(max-width:600px) {
+    .login-card {
+        grid-template-columns: 1fr;
+    }
+    .login-top {
+        grid-column: 1;
+        font-size: 17px;
+    }
+    .login-left {
+        min-height: 280px;
+    }
+    .login-left h2 {
+        font-size: 19px;
+    }
+    .emblem {
+        width: 95px;
+        height: 95px;
+        font-size: 40px;
+    }
+    .login-right {
+        padding: 25px;
+    }
+    .layout {
+        display: block;
+    }
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+    }
+    .nav-btn {
+        min-width: max-content;
+        width: auto;
+        font-size: 11px;
+        padding: 11px;
+    }
+    main {
+        padding: 13px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .cards {
+        gap: 8px;
+    }
+    .stat {
+        padding: 12px;
+    }
+    .brand {
+        font-size: 14px;
+    }
+}
 </style>
 </head>
+
 <body>
-<header>
-<h2>FEDERAL POLYTECHNIC EDE</h2>
-<p>School of Computing</p>
-<h3>Cloud Based Academic Results System</h3>
+
+<!-- LOGIN SCREEN -->
+
+<div class="login-screen" id="loginScreen">
+
+<div class="login-card">
+
+<div class="login-top">
+    🎓 &nbsp; Federal Polytechnic Ede
+</div>
+
+<div class="login-left">
+
+<div class="emblem">🎓</div>
+
+<h3>FEDERAL POLYTECHNIC EDE</h3>
+
+<h2>
+Cloud-Based Storage System
+for Computation of
+Polytechnic Academic Results
+</h2>
+
+<p>Fast &nbsp; • &nbsp; Secure &nbsp; • &nbsp; Reliable</p>
+
+</div>
+
+<div class="login-right">
+
+<div class="user-icon">👥</div>
+
+<h2>Login to Your Account</h2>
+
+<p>Enter your username and password to continue</p>
+
+<div class="role-picker">
+
+<button class="role-option active"
+id="adminRoleBtn"
+onclick="selectLoginRole('admin')">
+ADMIN LOGIN
+</button>
+
+<button class="role-option"
+id="studentRoleBtn"
+onclick="selectLoginRole('student')">
+STUDENT LOGIN
+</button>
+
+</div>
+
+<div class="field">
+<label id="loginUserLabel">Username</label>
+<input id="loginUser" placeholder="Enter username">
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="loginPass" type="password"
+placeholder="Enter password">
+</div>
+
+<button class="primary login-button" onclick="login()">
+⇥ &nbsp; Login
+</button>
+
+<div class="login-error" id="loginError"></div>
+
+<div class="login-footer">
+Federal Polytechnic Ede
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- MAIN SYSTEM -->
+
+<header class="topbar">
+<div class="brand">
+<span>🎓</span> Federal Polytechnic Ede
+</div>
+<div>
+<span id="date"></span>
+&nbsp; | &nbsp;
+<span id="currentUser">Administrator</span>
+&nbsp;
+<button class="danger" onclick="logout()">Logout</button>
+</div>
 </header>
 
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+<button class="nav-btn active"
+data-page="dashboard"
+onclick="showPage('dashboard')">
+⌂ Dashboard
+</button>
+
+<button class="nav-btn"
+data-page="students"
+onclick="showPage('students')">
+♟ Manage Students
+</button>
+
+<button class="nav-btn"
+data-page="courses"
+onclick="showPage('courses')">
+▣ Manage Courses
+</button>
+
+<button class="nav-btn"
+data-page="scores"
+onclick="showPage('scores')">
+✎ Enter Scores
+</button>
+
+<button class="nav-btn"
+data-page="compute"
+onclick="showPage('compute')">
+▦ Compute Results
+</button>
+
+<button class="nav-btn"
+data-page="viewResults"
+onclick="showPage('viewResults')">
+⌕ View Results
+</button>
+
+<button class="nav-btn"
+data-page="reports"
+onclick="showPage('reports')">
+▤ Reports
+</button>
+
+<button class="nav-btn"
+data-page="settings"
+onclick="showPage('settings')">
+⚙ Settings
+</button>
+
+<button class="nav-btn"
+data-page="info"
+onclick="showPage('info')">
+ⓘ About System
+</button>
+
+</aside>
+
 <main>
-<section id="home" class="card">
-<h2>Welcome</h2>
-<p>Select your login category.</p>
-<button onclick="show('adminLogin')">Admin Login</button>
-<button onclick="show('studentLogin')">Student Login</button>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+<div class="welcome">
+<h2>Welcome, Administrator!</h2>
+<p>Here is an overview of the academic results system.</p>
+</div>
+
+<div class="cards">
+
+<div class="stat blue">
+<h2 id="studentCount">0</h2>
+Total Students
+</div>
+
+<div class="stat green">
+<h2 id="courseCount">0</h2>
+Available Courses
+</div>
+
+<div class="stat orange">
+<h2 id="scoreCount">0</h2>
+Uploaded Scores
+</div>
+
+<div class="stat purple">
+<h2 id="resultCount">0</h2>
+Computed Results
+</div>
+
+</div>
+
+<div class="panel">
+<div class="panel-title">Quick Actions</div>
+<div class="panel-body actions">
+<button class="primary" onclick="showPage('students')">
+Register Student
+</button>
+<button class="primary" onclick="showPage('courses')">
+Add Course
+</button>
+<button class="primary" onclick="showPage('scores')">
+Enter Scores
+</button>
+<button class="primary" onclick="showPage('compute')">
+Compute Results
+</button>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-title">Recent Activities</div>
+<div class="panel-body" id="activities">
+No activities yet.
+</div>
+</div>
+
 </section>
 
-<section id="adminLogin" class="card hidden">
-<h2>Administrator Login</h2>
-<input id="adminUser" placeholder="Admin username">
-<input id="adminPass" type="password" placeholder="Password">
-<button onclick="adminLogin()">Login as Admin</button>
-<button class="secondary" onclick="show('home')">Back</button>
-<p id="adminError" class="message"></p>
+<!-- STUDENT REGISTRATION -->
+
+<section class="page" id="students">
+
+<h2 class="page-heading">Student Registration</h2>
+
+<div class="panel">
+
+<div class="panel-title">Student Information</div>
+
+<div class="panel-body">
+
+<div class="form-grid">
+
+<div class="field">
+<label>Full Name</label>
+<input id="stName" placeholder="Enter full name">
+</div>
+
+<div class="field">
+<label>Matriculation Number</label>
+<input id="stMat" placeholder="Enter matric number">
+</div>
+
+<div class="field">
+<label>Gender</label>
+<select id="stGender">
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+
+<div class="field">
+<label>Department</label>
+<input id="stDept"
+value="Computer Networking and Cloud Computing Technology">
+</div>
+
+<div class="field">
+<label>Programme</label>
+<select id="stProgramme">
+<option>HND</option>
+<option>ND</option>
+</select>
+</div>
+
+<div class="field">
+<label>Level</label>
+<select id="stLevel">
+<option>HND I</option>
+<option>HND II</option>
+<option>ND I</option>
+<option>ND II</option>
+</select>
+</div>
+
+<div class="field">
+<label>Academic Session</label>
+<select id="stSession">
+<option>2025/2026</option>
+<option>2026/2027</option>
+<option>2024/2025</option>
+</select>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="primary" onclick="addStudent()">
+Save Student
+</button>
+<button class="secondary" onclick="clearStudent()">
+Reset
+</button>
+</div>
+
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-title">Registered Students</div>
+<div class="panel-body table-wrap">
+<table>
+<thead>
+<tr>
+<th>S/N</th>
+<th>Student Name</th>
+<th>Matric Number</th>
+<th>Department</th>
+<th>Programme</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody id="studentRows"></tbody>
+</table>
+</div>
+</div>
+
 </section>
 
-<section id="studentLogin" class="card hidden">
-<h2>Student Login</h2>
-<input id="studentMatric" placeholder="Matriculation number">
-<input id="studentPass" type="password" placeholder="Password">
-<button onclick="studentLogin()">Login as Student</button>
-<button class="secondary" onclick="show('home')">Back</button>
-<p id="studentError" class="message"></p>
+<!-- COURSE MANAGEMENT -->
+
+<section class="page" id="courses">
+
+<h2 class="page-heading">Course Management</h2>
+
+<div class="panel">
+<div class="panel-title">Course Information</div>
+<div class="panel-body">
+
+<div class="form-grid">
+
+<div class="field">
+<label>Course Code</label>
+<input id="coCode" placeholder="CSC 101">
+</div>
+
+<div class="field">
+<label>Course Title</label>
+<input id="coTitle" placeholder="Enter course title">
+</div>
+
+<div class="field">
+<label>Course Unit</label>
+<select id="coUnit">
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+</select>
+</div>
+
+<div class="field">
+<label>Semester</label>
+<select id="coSemester">
+<option>First Semester</option>
+<option>Second Semester</option>
+</select>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="primary" onclick="addCourse()">Save Course</button>
+<button class="secondary" onclick="clearCourse()">Reset</button>
+</div>
+
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-title">Available Courses</div>
+<div class="panel-body table-wrap">
+<table>
+<thead>
+<tr>
+<th>S/N</th>
+<th>Course Code</th>
+<th>Course Title</th>
+<th>Course Unit</th>
+<th>Semester</th>
+</tr>
+</thead>
+<tbody id="courseRows"></tbody>
+</table>
+</div>
+</div>
+
 </section>
 
-<section id="adminPanel" class="card hidden">
-<h2>Administrator Dashboard</h2>
-<nav>
-<button onclick="show('addStudent')">Add Student</button>
-<button onclick="show('addCourse')">Add Course</button>
-<button onclick="show('addScore')">Enter Scores</button>
-<button onclick="show('viewRecords')">View Records</button>
-<button class="secondary" onclick="logout()">Logout</button>
-</nav>
+<!-- SCORE ENTRY -->
+
+<section class="page" id="scores">
+
+<h2 class="page-heading">Score Entry</h2>
+
+<div class="notice">
+Continuous Assessment = 40 Marks.
+Examination = 60 Marks.
+Total = 100 Marks.
+</div>
+
+<div class="panel">
+<div class="panel-title">Enter Student Scores</div>
+<div class="panel-body">
+
+<div class="form-grid">
+
+<div class="field">
+<label>Student</label>
+<select id="scStudent"></select>
+</div>
+
+<div class="field">
+<label>Course</label>
+<select id="scCourse"></select>
+</div>
+
+<div class="field">
+<label>CA Score (40)</label>
+<input type="number" id="scCA" min="0" max="40">
+</div>
+
+<div class="field">
+<label>Examination Score (60)</label>
+<input type="number" id="scExam" min="0" max="60">
+</div>
+
+</div>
+
+<div class="actions">
+<button class="primary" onclick="addScore()">Save Score</button>
+<button class="secondary" onclick="clearScore()">Reset</button>
+</div>
+
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-title">Uploaded Scores</div>
+<div class="panel-body table-wrap">
+<table>
+<thead>
+<tr>
+<th>S/N</th>
+<th>Matric Number</th>
+<th>Student Name</th>
+<th>Course</th>
+<th>CA</th>
+<th>Exam</th>
+<th>Total</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody id="scoreRows"></tbody>
+</table>
+</div>
+</div>
+
 </section>
 
-<section id="addStudent" class="card hidden">
-<h2>Register Student</h2>
-<input id="newName" placeholder="Student full name">
-<input id="newMatric" placeholder="Matriculation number">
-<input id="newStudentPass" type="password" placeholder="Student password">
-<button onclick="addStudent()">Save Student</button>
-<button class="secondary" onclick="show('adminPanel')">Back</button>
+<!-- RESULT COMPUTATION -->
+
+<section class="page" id="compute">
+
+<h2 class="page-heading">Result Computation</h2>
+
+<div class="panel">
+<div class="panel-title">Compute Student Result</div>
+<div class="panel-body">
+
+<div class="field">
+<label>Student</label>
+<select id="cpStudent"></select>
+</div>
+
+<div class="field">
+<label>Academic Session</label>
+<select id="cpSession">
+<option>2025/2026</option>
+<option>2026/2027</option>
+<option>2024/2025</option>
+</select>
+</div>
+
+<button class="primary" onclick="computeResult()">
+Compute Result
+</button>
+
+<div id="computeOutput"></div>
+
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-title">Federal Polytechnic Ede Grading System</div>
+<div class="panel-body table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Grade</th>
+<th>Grade Point</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>75–100</td><td>A</td><td>4.00</td></tr>
+<tr><td>70–74</td><td>AB</td><td>3.50</td></tr>
+<tr><td>65–69</td><td>B</td><td>3.25</td></tr>
+<tr><td>60–64</td><td>BC</td><td>3.00</td></tr>
+<tr><td>55–59</td><td>C</td><td>2.75</td></tr>
+<tr><td>50–54</td><td>CD</td><td>2.50</td></tr>
+<tr><td>45–49</td><td>D</td><td>2.25</td></tr>
+<tr><td>40–44</td><td>E</td><td>2.00</td></tr>
+<tr><td>0–39</td><td>F</td><td>0.00</td></tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
 </section>
 
-<section id="addCourse" class="card hidden">
-<h2>Course Management</h2>
-<input id="courseCode" placeholder="Course code">
-<input id="courseTitle" placeholder="Course title">
-<input id="courseUnit" type="number" min="1" placeholder="Credit unit">
-<button onclick="addCourse()">Save Course</button>
-<button class="secondary" onclick="show('adminPanel')">Back</button>
-<div id="courseList"></div>
+<!-- VIEW RESULTS -->
+
+<section class="page" id="viewResults">
+
+<h2 class="page-heading">View Academic Results</h2>
+
+<div class="panel">
+<div class="panel-title">Search Student Result</div>
+<div class="panel-body">
+
+<div class="field">
+<label>Matriculation Number</label>
+<input id="searchMat" placeholder="Enter matriculation number">
+</div>
+
+<div class="field">
+<label>Academic Session</label>
+<select id="searchSession">
+<option>2025/2026</option>
+<option>2026/2027</option>
+<option>2024/2025</option>
+</select>
+</div>
+
+<button class="primary" onclick="searchResult()">Search Result</button>
+
+<div id="searchOutput"></div>
+
+</div>
+</div>
+
 </section>
 
-<section id="addScore" class="card hidden">
-<h2>Enter Student Scores</h2>
-<input id="scoreMatric" placeholder="Student matriculation number">
-<select id="scoreCourse"></select>
-<input id="ca" type="number" min="0" max="40" placeholder="CA score (out of 40)">
-<input id="exam" type="number" min="0" max="60" placeholder="Examination score (out of 60)">
-<button onclick="saveScore()">Compute and Save Result</button>
-<button class="secondary" onclick="show('adminPanel')">Back</button>
+<!-- REPORTS -->
+
+<section class="page" id="reports">
+
+<h2 class="page-heading">Academic Reports</h2>
+
+<div class="panel">
+<div class="panel-title">Student Result Reports</div>
+<div class="panel-body">
+<p>Search for a student's result in the View Results section.</p>
+<p>Use the print button to print the academic result.</p>
+<button class="primary" onclick="window.print()">Print Report</button>
+</div>
+</div>
+
 </section>
 
-<section id="viewRecords" class="card hidden">
-<h2>Academic Records</h2>
-<div id="records"></div>
-<button class="secondary" onclick="show('adminPanel')">Back</button>
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+<h2 class="page-heading">System Settings</h2>
+
+<div class="panel">
+<div class="panel-title">System Information</div>
+<div class="panel-body">
+<p><b>Institution:</b> Federal Polytechnic Ede</p>
+<p><b>System:</b> Cloud-Based Academic Results System</p>
+<p><b>CA:</b> 40 Marks</p>
+<p><b>Examination:</b> 60 Marks</p>
+<p><b>Total:</b> 100 Marks</p>
+</div>
+</div>
+
 </section>
 
-<section id="studentPanel" class="card hidden">
-<h2>Student Dashboard</h2>
-<p id="studentWelcome"></p>
-<h3>My Academic Results</h3>
-<div id="myResults"></div>
-<button onclick="window.print()">Print Results</button>
-<button class="secondary" onclick="logout()">Logout</button>
+<!-- ABOUT -->
+
+<section class="page" id="info">
+
+<h2 class="page-heading">About the System</h2>
+
+<div class="panel">
+<div class="panel-title">System Description</div>
+<div class="panel-body">
+<h3>Cloud-Based Storage System for Computation of Polytechnic Academic Results</h3>
+<p>Case Study: School of Computing, Federal Polytechnic Ede.</p>
+<p>This system supports student registration, course management, score entry, result computation, result retrieval and academic reporting.</p>
+</div>
+</div>
+
 </section>
+
 </main>
+</div>
+
+<footer class="footer">
+© 2026 Federal Polytechnic Ede | Academic Results Management System
+</footer>
 
 <script>
-const getData = key => JSON.parse(localStorage.getItem(key)||"[]");
-const putData = (key,data) => localStorage.setItem(key,JSON.stringify(data));
 
-function show(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-if(id==="addScore")loadCourses();
-if(id==="addCourse")displayCourses();
-if(id==="viewRecords")displayRecords();
-}
+// DATA STORAGE
 
-function adminLogin(){
-if(document.getElementById("adminUser").value==="admin" &&
-document.getElementById("adminPass").value==="Admin@123"){
-show("adminPanel");
-}else{
-document.getElementById("adminError").textContent="Incorrect admin login details.";
-}
-}
+let students = JSON.parse(localStorage.getItem("students") || "[]");
+let courses = JSON.parse(localStorage.getItem("courses") || "[]");
+let scores = JSON.parse(localStorage.getItem("scores") || "[]");
+let activities = JSON.parse(localStorage.getItem("activities") || "[]");
 
-function studentLogin(){
-let matric=document.getElementById("studentMatric").value.trim();
-let pass=document.getElementById("studentPass").value;
-let student=getData("students").find(s=>s.matric===matric && s.password===pass);
-if(!student){
-document.getElementById("studentError").textContent="Invalid matriculation number or password.";
-return;
-}
-sessionStorage.setItem("currentStudent",matric);
-document.getElementById("studentWelcome").textContent="Welcome, "+student.name;
-displayMyResults(matric);
-show("studentPanel");
+let loginRole = "admin";
+let activeUser = null;
+
+function saveData() {
+    localStorage.setItem("students", JSON.stringify(students));
+    localStorage.setItem("courses", JSON.stringify(courses));
+    localStorage.setItem("scores", JSON.stringify(scores));
+    localStorage.setItem("activities", JSON.stringify(activities));
+    refresh();
 }
 
-function addStudent(){
-let name=document.getElementById("newName").value.trim();
-let matric=document.getElementById("newMatric").value.trim();
-let password=document.getElementById("newStudentPass").value;
-let students=getData("students");
-if(!name||!matric||!password){alert("Complete all fields.");return;}
-if(students.some(s=>s.matric===matric)){alert("Matric number already exists.");return;}
-students.push({name,matric,password});
-putData("students",students);
-alert("Student registered successfully.");
-document.getElementById("newName").value="";
-document.getElementById("newMatric").value="";
-document.getElementById("newStudentPass").value="";
-show("adminPanel");
+function logActivity(message) {
+    activities.unshift(new Date().toLocaleString() + " - " + message);
+    activities = activities.slice(0, 8);
 }
 
-function addCourse(){
-let code=document.getElementById("courseCode").value.trim().toUpperCase();
-let title=document.getElementById("courseTitle").value.trim();
-let unit=Number(document.getElementById("courseUnit").value);
-let courses=getData("courses");
-if(!code||!title||!Number.isInteger(unit)||unit<1){alert("Enter valid course details.");return;}
-if(courses.some(c=>c.code===code)){alert("Course already exists.");return;}
-courses.push({code,title,unit});
-putData("courses",courses);
-document.getElementById("courseCode").value="";
-document.getElementById("courseTitle").value="";
-document.getElementById("courseUnit").value="";
-displayCourses();
-alert("Course saved.");
+// LOGIN ROLE
+
+function selectLoginRole(role) {
+
+    loginRole = role;
+
+    document.getElementById("adminRoleBtn")
+        .classList.toggle("active", role === "admin");
+
+    document.getElementById("studentRoleBtn")
+        .classList.toggle("active", role === "student");
+
+    document.getElementById("loginUserLabel").textContent =
+        role === "admin" ? "Username" : "Matriculation Number";
+
+    document.getElementById("loginUser").value = "";
+    document.getElementById("loginPass").value = "";
+    document.getElementById("loginError").textContent = "";
 }
 
-function displayCourses(){
-let courses=getData("courses");
-document.getElementById("courseList").innerHTML="<table><tr><th>Code</th><th>Course</th><th>Unit</th></tr>"+
-courses.map(c=>`<tr><td>${c.code}</td><td>${c.title}</td><td>${c.unit}</td></tr>`).join("")+"</table>";
+// LOGIN FUNCTION
+
+function login() {
+
+    let username = document.getElementById("loginUser").value.trim();
+    let password = document.getElementById("loginPass").value;
+
+    let valid = false;
+
+    if (loginRole === "admin") {
+
+        valid = username === "admin" && password === "admin123";
+
+        if (valid) {
+            activeUser = {role:"admin", name:"Administrator"};
+        }
+
+    } else {
+
+        let student = students.find(s =>
+            s.mat.toLowerCase() === username.toLowerCase()
+        );
+
+        valid = !!student && password === "student123";
+
+        if (valid) {
+            activeUser = {
+                role:"student",
+                name:student.name,
+                mat:student.mat
+            };
+        }
+    }
+
+    if (!valid) {
+        document.getElementById("loginError").textContent =
+            "Invalid username or password!";
+        return;
+    }
+
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("currentUser").textContent = activeUser.name;
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.style.display =
+            activeUser.role === "admin" ||
+            btn.dataset.page === "viewResults"
+            ? "block" : "none";
+    });
+
+    if (activeUser.role === "admin") {
+        showPage("dashboard");
+    } else {
+        showPage("viewResults");
+        document.getElementById("searchMat").value = activeUser.mat;
+        searchResult();
+    }
 }
 
-function loadCourses(){
-let courses=getData("courses");
-document.getElementById("scoreCourse").innerHTML=courses.map(c=>`<option value="${c.code}">${c.code} - ${c.title}</option>`).join("");
+function logout() {
+    activeUser = null;
+    document.getElementById("loginScreen").style.display = "flex";
+    document.getElementById("loginUser").value = "";
+    document.getElementById("loginPass").value = "";
+    document.getElementById("loginError").textContent = "";
+    selectLoginRole("admin");
 }
 
-function grade(total){
-if(total>=75)return ["A",4.00];
-if(total>=70)return ["AB",3.50];
-if(total>=65)return ["B",3.25];
-if(total>=60)return ["BC",3.00];
-if(total>=55)return ["C",2.75];
-if(total>=50)return ["CD",2.50];
-if(total>=45)return ["D",2.25];
-if(total>=40)return ["E",2.00];
-return ["F",0.00];
+// NAVIGATION
+
+function showPage(page) {
+
+    if (!activeUser) return;
+
+    if (activeUser.role === "student" && page !== "viewResults") {
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(p =>
+        p.classList.remove("active")
+    );
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-btn").forEach(b =>
+        b.classList.toggle("active", b.dataset.page === page)
+    );
+
+    fillSelects();
 }
 
-function saveScore(){
-let matric=document.getElementById("scoreMatric").value.trim();
-let courseCode=document.getElementById("scoreCourse").value;
-let ca=Number(document.getElementById("ca").value);
-let exam=Number(document.getElementById("exam").value);
-let students=getData("students");
-let courses=getData("courses");
-if(!students.some(s=>s.matric===matric)){alert("Student not found.");return;}
-if(!courseCode){alert("Add a course first.");return;}
-if(document.getElementById("ca").value===""||document.getElementById("exam").value===""||ca<0||ca>40||exam<0||exam>60){alert("CA must be 0–40 and exam 0–60.");return;}
-let course=courses.find(c=>c.code===courseCode);
-let total=ca+exam;
-let g=grade(total);
-let scores=getData("scores");
-let existing=scores.findIndex(s=>s.matric===matric&&s.course===courseCode);
-let record={matric,course:courseCode,ca,exam,total,grade:g[0],point:g[1],unit:course.unit};
-if(existing>=0)scores[existing]=record;else scores.push(record);
-putData("scores",scores);
-alert("Result computed and saved. Grade: "+g[0]);
-document.getElementById("ca").value="";
-document.getElementById("exam").value="";
+// STUDENT REGISTRATION
+
+function clearStudent() {
+    ["stName","stMat"].forEach(id =>
+        document.getElementById(id).value = ""
+    );
 }
 
-function displayRecords(){
-let students=getData("students");
-let scores=getData("scores");
-document.getElementById("records").innerHTML=students.map(s=>{
-let rows=scores.filter(r=>r.matric===s.matric);
-return `<h3>${s.name} (${s.matric})</h3><table><tr><th>Course</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr>`+
-rows.map(r=>`<tr><td>${r.course}</td><td>${r.ca}</td><td>${r.exam}</td><td>${r.total}</td><td>${r.grade}</td></tr>`).join("")+"</table>";
-}).join("")||"No students registered.";
+function addStudent() {
+
+    let student = {
+        name:document.getElementById("stName").value.trim(),
+        mat:document.getElementById("stMat").value.trim(),
+        gender:document.getElementById("stGender").value,
+        dept:document.getElementById("stDept").value,
+        programme:document.getElementById("stProgramme").value,
+        level:document.getElementById("stLevel").value,
+        session:document.getElementById("stSession").value
+    };
+
+    if (!student.name || !student.mat) {
+        alert("Enter student name and matriculation number.");
+        return;
+    }
+
+    if (students.some(s => s.mat.toLowerCase() === student.mat.toLowerCase())) {
+        alert("Matriculation number already exists.");
+        return;
+    }
+
+    students.push(student);
+    logActivity("New student registered: " + student.name);
+    saveData();
+    clearStudent();
+
+    alert("Student registered successfully!");
 }
 
-function displayMyResults(matric){
-let scores=getData("scores").filter(r=>r.matric===matric);
-let totalUnits=scores.reduce((sum,r)=>sum+r.unit,0);
-let weighted=scores.reduce((sum,r)=>sum+r.point*r.unit,0);
-let gpa=totalUnits?(weighted/totalUnits).toFixed(2):"Not available";
-document.getElementById("myResults").innerHTML=
-"<table><tr><th>Course</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Point</th></tr>"+
-scores.map(r=>`<tr><td>${r.course}</td><td>${r.ca}</td><td>${r.exam}</td><td>${r.total}</td><td>${r.grade}</td><td>${r.point}</td></tr>`).join("")+
-"</table><h3>GPA: "+gpa+"</h3>";
+function renderStudents() {
+
+    document.getElementById("studentRows").innerHTML =
+        students.map((s,i) => `
+        <tr>
+        <td>${i+1}</td>
+        <td>${s.name}</td>
+        <td>${s.mat}</td>
+        <td>${s.dept}</td>
+        <td>${s.programme}</td>
+        <td>${s.level}</td>
+        </tr>`).join("") ||
+        "<tr><td colspan='6'>No students registered.</td></tr>";
 }
 
-function logout(){
-sessionStorage.removeItem("currentStudent");
-show("home");
+// COURSE MANAGEMENT
+
+function clearCourse() {
+    document.getElementById("coCode").value = "";
+    document.getElementById("coTitle").value = "";
 }
+
+function addCourse() {
+
+    let course = {
+        code:document.getElementById("coCode").value.trim().toUpperCase(),
+        title:document.getElementById("coTitle").value.trim(),
+        unit:Number(document.getElementById("coUnit").value),
+        semester:document.getElementById("coSemester").value
+    };
+
+    if (!course.code || !course.title) {
+        alert("Enter course code and title.");
+        return;
+    }
+
+    if (courses.some(c => c.code === course.code)) {
+        alert("Course code already exists.");
+        return;
+    }
+
+    courses.push(course);
+    logActivity("Course added: " + course.code);
+    saveData();
+    clearCourse();
+
+    alert("Course added successfully!");
+}
+
+function renderCourses() {
+
+    document.getElementById("courseRows").innerHTML =
+        courses.map((c,i) => `
+        <tr>
+        <td>${i+1}</td>
+        <td>${c.code}</td>
+        <td>${c.title}</td>
+        <td>${c.unit}</td>
+        <td>${c.semester}</td>
+        </tr>`).join("") ||
+        "<tr><td colspan='5'>No courses available.</td></tr>";
+}
+
+// DROPDOWN LISTS
+
+function fillSelects() {
+
+    let studentOptions = '<option value="">Select Student</option>' +
+        students.map(s =>
+        `<option value="${s.mat}">${s.mat} - ${s.name}</option>`
+        ).join("");
+
+    document.getElementById("scStudent").innerHTML = studentOptions;
+    document.getElementById("cpStudent").innerHTML = studentOptions;
+
+    document.getElementById("scCourse").innerHTML =
+        '<option value="">Select Course</option>' +
+        courses.map(c =>
+        `<option value="${c.code}">${c.code} - ${c.title}</option>`
+        ).join("");
+}
+
+// GRADING SYSTEM
+
+function getGrade(score) {
+
+    if (score >= 75) return ["A",4.00];
+    if (score >= 70) return ["AB",3.50];
+    if (score >= 65) return ["B",3.25];
+    if (score >= 60) return ["BC",3.00];
+    if (score >= 55) return ["C",2.75];
+    if (score >= 50) return ["CD",2.50];
+    if (score >= 45) return ["D",2.25];
+    if (score >= 40) return ["E",2.00];
+
+    return ["F",0.00];
+}
+
+// SCORE ENTRY
+
+function clearScore() {
+    document.getElementById("scCA").value = "";
+    document.getElementById("scExam").value = "";
+}
+
+function addScore() {
+
+    let mat = document.getElementById("scStudent").value;
+    let code = document.getElementById("scCourse").value;
+    let caValue = document.getElementById("scCA").value;
+    let examValue = document.getElementById("scExam").value;
+
+    if (!mat || !code || caValue === "" || examValue === "") {
+        alert("Complete all score fields.");
+        return;
+    }
+
+    let ca = Number(caValue);
+    let exam = Number(examValue);
+
+    if (ca < 0 || ca > 40 || exam < 0 || exam > 60) {
+        alert("CA must be 0-40 and Examination must be 0-60.");
+        return;
+    }
+
+    let student = students.find(s => s.mat === mat);
+    let course = courses.find(c => c.code === code);
+
+    let total = ca + exam;
+    let grade = getGrade(total);
+
+    let record = {
+        mat,
+        name:student.name,
+        code,
+        title:course.title,
+        unit:course.unit,
+        ca,
+        exam,
+        total,
+        grade:grade[0],
+        point:grade[1],
+        session:student.session,
+        semester:course.semester
+    };
+
+    let existing = scores.findIndex(s =>
+        s.mat === mat && s.code === code && s.session === student.session
+    );
+
+    if (existing >= 0) {
+        scores[existing] = record;
+    } else {
+        scores.push(record);
+    }
+
+    logActivity("Score entered for " + student.name);
+    saveData();
+    clearScore();
+
+    alert("Score saved successfully!");
+}
+
+function renderScores() {
+
+    document.getElementById("scoreRows").innerHTML =
+        scores.map((s,i) => `
+        <tr>
+        <td>${i+1}</td>
+        <td>${s.mat}</td>
+        <td>${s.name}</td>
+        <td>${s.code}</td>
+        <td>${s.ca}</td>
+        <td>${s.exam}</td>
+        <td>${s.total}</td>
+        <td>${s.grade}</td>
+        </tr>`).join("") ||
+        "<tr><td colspan='8'>No scores entered.</td></tr>";
+}
+
+// RESULT COMPUTATION
+
+function computeResult() {
+
+    let mat = document.getElementById("cpStudent").value;
+    let session = document.getElementById("cpSession").value;
+
+    let list = scores.filter(s =>
+        s.mat === mat && s.session === session
+    );
+
+    if (!list.length) {
+        document.getElementById("computeOutput").innerHTML =
+            "<p>No scores found for this student.</p>";
+        return;
+    }
+
+    let units = list.reduce((a,s) => a+s.unit,0);
+    let points = list.reduce((a,s) => a+(s.point*s.unit),0);
+    let gpa = units ? points/units : 0;
+
+    document.getElementById("computeOutput").innerHTML = `
+    <div class="result-box">
+    <h3>Computed Academic Result</h3>
+    <div class="table-wrap">
+    <table>
+    <tr>
+    <th>Course</th>
+    <th>CA</th>
+    <th>Exam</th>
+    <th>Total</th>
+    <th>Grade</th>
+    <th>Point</th>
+    </tr>
+    ${list.map(s => `
+    <tr>
+    <td>${s.code}</td>
+    <td>${s.ca}</td>
+    <td>${s.exam}</td>
+    <td>${s.total}</td>
+    <td>${s.grade}</td>
+    <td>${s.point.toFixed(2)}</td>
+    </tr>`).join("")}
+    </table>
+    </div>
+    <h2>GPA: ${gpa.toFixed(2)}</h2>
+    <p>Total Course Units: ${units}</p>
+    <button class="primary" onclick="window.print()">Print Result</button>
+    </div>`;
+
+    logActivity("Result computed for " + mat);
+    saveData();
+}
+
+// RESULT VIEWING
+
+function searchResult() {
+
+    let mat = document.getElementById("searchMat").value.trim();
+    let session = document.getElementById("searchSession").value;
+
+    if (activeUser && activeUser.role === "student" &&
+        mat.toLowerCase() !== activeUser.mat.toLowerCase()) {
+        alert("You can only view your own result.");
+        return;
+    }
+
+    let student = students.find(s =>
+        s.mat.toLowerCase() === mat.toLowerCase()
+    );
+
+    let list = scores.filter(s =>
+        s.mat.toLowerCase() === mat.toLowerCase() &&
+        s.session === session
+    );
+
+    if (!student || !list.length) {
+        document.getElementById("searchOutput").innerHTML =
+            "<p style='color:red;margin-top:15px'>No result found.</p>";
+        return;
+    }
+
+    let units = list.reduce((a,s) => a+s.unit,0);
+    let points = list.reduce((a,s) => a+(s.point*s.unit),0);
+    let gpa = units ? points/units : 0;
+
+    document.getElementById("searchOutput").innerHTML = `
+    <div class="result-box" id="printResult">
+
+    <h2 style="text-align:center;color:#073777">
+    FEDERAL POLYTECHNIC EDE
+    </h2>
+
+    <h3 style="text-align:center;margin:12px">
+    STUDENT ACADEMIC RESULT
+    </h3>
+
+    <p><b>Student Name:</b> ${student.name}</p>
+    <p><b>Matriculation Number:</b> ${student.mat}</p>
+    <p><b>Department:</b> ${student.dept}</p>
+    <p><b>Programme:</b> ${student.programme}</p>
+    <p><b>Level:</b> ${student.level}</p>
+    <p><b>Academic Session:</b> ${session}</p>
+
+    <div class="table-wrap">
+    <table>
+    <tr>
+    <th>Course Code</th>
+    <th>Course Title</th>
+    <th>CA</th>
+    <th>Exam</th>
+    <th>Total</th>
+    <th>Grade</th>
+    <th>Grade Point</th>
+    </tr>
+
+    ${list.map(s => `
+    <tr>
+    <td>${s.code}</td>
+    <td>${s.title}</td>
+    <td>${s.ca}</td>
+    <td>${s.exam}</td>
+    <td>${s.total}</td>
+    <td>${s.grade}</td>
+    <td>${s.point.toFixed(2)}</td>
+    </tr>`).join("")}
+
+    </table>
+    </div>
+
+    <h2 style="margin-top:20px">GPA: ${gpa.toFixed(2)}</h2>
+
+    <p><b>Result Status:</b>
+    ${list.some(s => s.grade === "F") ? "Repeat Required" : "Passed"}
+    </p>
+
+    <button class="primary" onclick="window.print()">
+    Print Academic Result
+    </button>
+
+    </div>`;
+
+    logActivity("Result viewed for " + student.name);
+    saveData();
+}
+
+// DASHBOARD
+
+function refresh() {
+
+    document.getElementById("studentCount").textContent = students.length;
+    document.getElementById("courseCount").textContent = courses.length;
+    document.getElementById("scoreCount").textContent = scores.length;
+
+    document.getElementById("resultCount").textContent =
+        new Set(scores.map(s => s.mat + "|" + s.session)).size;
+
+    document.getElementById("activities").innerHTML =
+        activities.map(a => `<p style="margin-bottom:10px">• ${a}</p>`).join("") ||
+        "No activities yet.";
+
+    renderStudents();
+    renderCourses();
+    renderScores();
+    fillSelects();
+}
+
+// DATE
+
+document.getElementById("date").textContent =
+    new Date().toLocaleDateString();
+
+// INITIALISE
+
+refresh();
+
 </script>
+
 </body>
 </html>
